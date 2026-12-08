@@ -33,17 +33,31 @@
     build(box, close);
     return close;
   }
+  // 백업: 휴대폰에서는 공유 창(파일 앱·메모·메신저 '나에게' 등에 저장)으로, 안 되면 파일로 내려받아요
+  const LAST = 'cursed-pet-last-backup';
+  function lastBackup() { try { return localStorage.getItem(LAST) || ''; } catch (_) { return ''; } }
   async function exportData() {
     const text = await call('exportText');
-    let copied = false;
-    try { await navigator.clipboard.writeText(text); copied = true; } catch (_) { /* 복사가 막힌 곳이 있어요 */ }
+    const d = new Date(), pad = (n) => String(n).padStart(2, '0');
+    const name = 'cursed-pet-backup-' + d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + '.json';
+    const mark = () => { try { localStorage.setItem(LAST, d.toISOString()); } catch (_) {} };
+    try {
+      const f = new File([text], name, { type: 'application/json' });
+      if (navigator.canShare && navigator.canShare({ files: [f] })) {
+        await navigator.share({ files: [f], title: '저주인형 백업' });
+        mark(); return { ok: true, how: 'share', name };
+      }
+    } catch (e) { if (e && e.name === 'AbortError') return { ok: false, msg: '백업을 취소했어요.' }; }
+    let downloaded = false;
     try {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
-      a.download = 'cursed-pet-backup.json';
-      document.body.appendChild(a); a.click(); a.remove();
+      a.download = name;
+      document.body.appendChild(a); a.click(); a.remove(); downloaded = true;
     } catch (_) { /* 다운로드가 막힌 곳이 있어요 */ }
-    if (!copied) {
+    let copied = false;
+    try { await navigator.clipboard.writeText(text); copied = true; } catch (_) { /* 복사가 막힌 곳이 있어요 */ }
+    if (!downloaded && !copied) {
       modal('백업 글', (box, close) => {
         const ta = document.createElement('textarea');
         ta.value = text; ta.readOnly = true; ta.rows = 8;
@@ -53,7 +67,8 @@
         setTimeout(() => { ta.focus(); ta.select(); }, 50);
       });
     }
-    return { ok: true, copied };
+    mark();
+    return { ok: true, how: downloaded ? 'download' : 'text', copied, name };
   }
   function importData() {
     return new Promise((resolve) => {
@@ -93,6 +108,7 @@
     setMaidenPhoto: (d) => call('setMaidenPhoto', d),
     setMaidenPhotoAdj: (a) => call('setMaidenPhotoAdj', a),
     exportData,
+    lastBackup,
     importData,
     resetData: (k) => call('resetData', k),
     quit: () => send('closeSelf'),

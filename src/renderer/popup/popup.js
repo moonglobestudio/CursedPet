@@ -543,13 +543,28 @@
         today && today.admin ? sw('adminView', '관리자 보기', '도감과 옷장에서 잠긴 항목의 이름·설명·해금 조건을 보여 줘요') : null,
         MOBILE ? null : sw('autoLaunch', '컴퓨터 시작 시 자동 실행'),
         h('div', { class: 'field' }, h('span', {}, '작업 동반 모드'), h('button', { class: 'btn', type: 'button', onclick: () => api.openPopup('focus') }, '열기')),
-        h('div', { class: 'field' }, h('span', {}, '데이터', h('small', { text: MOBILE ? '백업 글을 복사해 두거나, 복사해 둔 백업을 불러와요' : '저장 파일(JSON)로 백업하거나 다른 컴퓨터에서 불러와요' })),
+        MOBILE ? null : h('div', { class: 'field' }, h('span', {}, '데이터', h('small', { text: '저장 파일(JSON)로 백업하거나 다른 컴퓨터에서 불러와요' })),
           h('div', { class: 'row' },
             h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await api.exportData(); toast.textContent = r.ok ? '내보냈어요.' : ''; } }, '내보내기'),
             h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await api.importData(); toast.textContent = r.ok ? '불러왔어요.' : (r.msg || ''); } }, '불러오기'))),
+        ...(MOBILE ? (() => {
+          // 휴대폰: 기록이 브라우저 안에만 있어서, 백업 파일을 받아 두는 게 안전해요
+          const lastTxt = () => { const t = api.lastBackup && api.lastBackup(); if (!t) return '아직 백업한 적이 없어요'; const d = new Date(t); return '마지막 백업: ' + (d.getMonth() + 1) + '월 ' + d.getDate() + '일'; };
+          const last = h('small', { text: lastTxt() });
+          return [h('h2', {}, '백업'),
+            h('p', { class: 'small muted', style: 'margin:0 0 6px' }, '키운 기록은 이 휴대폰의 브라우저 안에만 있어요. 브라우저 기록을 지우거나 기기를 바꾸면 사라질 수 있으니, 가끔 백업 파일을 받아 두세요.'),
+            h('div', { class: 'field' }, h('span', {}, '백업 파일', last),
+              h('div', { class: 'row' },
+                h('button', { class: 'btn primary', type: 'button', onclick: async () => {
+                  const r = await api.exportData();
+                  toast.textContent = r.ok ? (r.how === 'share' ? '백업 파일을 보냈어요. 파일 앱이나 나에게 보내기 등에 보관해 두세요.' : r.how === 'download' ? '백업 파일을 내려받았어요. (' + r.name + ')' : '백업 글을 보관해 두세요.') : (r.msg || '');
+                  last.textContent = lastTxt();
+                } }, '백업 받기'),
+                h('button', { class: 'btn', type: 'button', onclick: async () => { const r = await api.importData(); toast.textContent = r.ok ? '백업을 불러왔어요.' : (r.msg || ''); } }, '불러오기')))];
+        })() : []),
         toast,
         h('h2', {}, '초기화'),
-        h('p', { class: 'small muted', style: 'margin:0 0 6px' }, '지운 것은 되돌릴 수 없어요. 필요하면 먼저 위의 내보내기로 백업해 두세요. 버튼을 한 번 더 눌러야 지워져요.'),
+        h('p', { class: 'small muted', style: 'margin:0 0 6px' }, (MOBILE ? '지운 것은 되돌릴 수 없어요. 필요하면 먼저 위의 백업 받기로 백업해 두세요. 버튼을 한 번 더 눌러야 지워져요.' : '지운 것은 되돌릴 수 없어요. 필요하면 먼저 위의 내보내기로 백업해 두세요. 버튼을 한 번 더 눌러야 지워져요.')),
         resetBtn('outfit', '입은 옷 모두 벗기기', '옷과 해금 기록은 그대로예요'),
         resetBtn('unlock', '해금·도감 처음으로', '받은 옷, 도감, 구슬, 해금에 쓰인 기록을 처음 상태로'),
         resetBtn('diary', '원한일기 모두 지우기', '바친 원한 기록과 월말 정산이 비워져요'),
