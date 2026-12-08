@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 280">
+  <!-- 뿔 달린 그림자 (눈은 화면에서 빛나게 따로 그려요) -->
+  <path d="M60 20c10 40 28 64 52 76-4-30 2-58 18-78-2 30 6 54 22 68 8-4 16-4 24 0 16-14 24-38 22-68 16 20 22 48 18 78 24-12 42-36 52-76 18 54 6 104-30 132 40 14 74 50 84 128H6c10-78 44-114 84-128-36-28-48-78-30-132z" fill="#0b0609"/>
+  <path d="M60 20c10 40 28 64 52 76M260 20c-10 40-28 64-52 76" stroke="#3b1b2c" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M120 200q40 26 80 0" stroke="#2a1220" stroke-width="6" fill="none" stroke-linecap="round"/>
+</svg>
