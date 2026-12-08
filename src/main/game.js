@@ -11,7 +11,7 @@ const OFFLINE_FLOOR = 5;      // 오래 꺼 둬도 이 아래로는 안 내려�
 const OFFLINE_CAP_H = 72;     // 오프라인 시간 반영 최대치
 
 const DEFAULT_SETTINGS = {
-  name: '저주미',
+  name: '無',
   size: 160,
   moveRange: 'bottom',        // bottom | nearby | screen
   autoMove: true,
@@ -68,6 +68,7 @@ function migrate(save, data, now = Date.now()) {
   const out = Object.assign({}, fresh, save);
   out.pet = Object.assign({}, fresh.pet, save.pet || {});
   out.pet.stats = Object.assign({}, fresh.pet.stats, (save.pet || {}).stats || {});
+  if (out.pet.name === '저주미') out.pet.name = '無'; // 예전 기본 이름은 새 기본 이름으로
   out.pet.counters = Object.assign({}, fresh.pet.counters, (save.pet || {}).counters || {});
   STAT_KEYS.forEach((k) => { out.pet.stats[k] = clamp(Number(out.pet.stats[k]) || 0); });
   out.settings = Object.assign({}, DEFAULT_SETTINGS, save.settings || {});
