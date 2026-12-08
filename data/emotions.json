@@ -1,0 +1,53 @@
+{
+  "_comment": "원한일기 감정. 원한(부정적인 감정)만 바칠 수 있어요.",
+  "emotions": [
+    {
+      "id": "anger",
+      "name": "분노",
+      "color": "#e0453f",
+      "desc": "뜨겁고 매콤한 맛. 저주력이 크게 오른다."
+    },
+    {
+      "id": "jealousy",
+      "name": "질투",
+      "color": "#6fae5c",
+      "desc": "쌉싸름한 풀 맛."
+    },
+    {
+      "id": "unfair",
+      "name": "억울함",
+      "color": "#7b6cd9",
+      "desc": "꽉 막힌 맛. 오래 씹어야 한다."
+    },
+    {
+      "id": "regret",
+      "name": "미련",
+      "color": "#9e8fa6",
+      "desc": "질척하고 달큰한 맛."
+    },
+    {
+      "id": "gloom",
+      "name": "우울",
+      "color": "#4d6e9e",
+      "desc": "차갑고 축축한 맛."
+    },
+    {
+      "id": "anxiety",
+      "name": "불안",
+      "color": "#c9a33b",
+      "desc": "톡톡 튀는 맛. 먹으면 조금 진정된다."
+    },
+    {
+      "id": "annoy",
+      "name": "짜증",
+      "color": "#d6427e",
+      "desc": "가장 흔하고 가장 맛있는 원한."
+    },
+    {
+      "id": "revenge",
+      "name": "복수심",
+      "color": "#7a1530",
+      "desc": "아주 진한 맛. 인형이 살짝 무서워진다."
+    }
+  ]
+}

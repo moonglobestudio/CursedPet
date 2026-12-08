@@ -1,0 +1,26 @@
+{
+  "_comment": "행동(애니메이션) 설정. weight는 대기 중 선택될 확률 가중치, duration은 ms. css는 renderer/pet/pet.css의 클래스 이름.",
+  "idle": [
+    { "id": "breathe", "css": "a-breathe", "weight": 5, "duration": [4000, 8000] },
+    { "id": "sway", "css": "a-sway", "weight": 3, "duration": [3000, 6000] },
+    { "id": "tilt", "css": "a-tilt", "weight": 2, "duration": [1500, 2500] },
+    { "id": "look", "css": "a-look", "weight": 2, "duration": [2400, 3200] },
+    { "id": "yawn", "css": "a-yawn", "weight": 1, "duration": [1800, 1800], "face": "yawn" },
+    { "id": "sit", "css": "a-sit", "weight": 2, "duration": [6000, 14000] },
+    { "id": "doze", "css": "a-doze", "weight": 1, "duration": [8000, 16000], "face": "sleep", "particle": "zzz" },
+    { "id": "jump", "css": "a-jump", "weight": 0, "duration": [700, 700], "face": "happy" }
+  ],
+  "walkSpeed": 0.28,
+  "walkChance": 0.35,
+  "hopChance": 0.08,
+  "blinkInterval": [2500, 6500],
+  "blinkDuration": 140,
+  "focusActivities": [
+    { "id": "book", "name": "작은 마법서 읽기", "prop": "effects/book.svg", "face": "default", "css": "a-sit" },
+    { "id": "talisman", "name": "부적 만들기", "prop": "items/t1.png", "face": "default", "css": "a-sit" },
+    { "id": "candle", "name": "양초 바라보기", "prop": "props/candle.png", "face": "love", "css": "a-sit" },
+    { "id": "sew", "name": "바느질하기", "prop": "effects/needle.svg", "face": "default", "css": "a-sit" },
+    { "id": "orbs", "name": "원한 구슬 정리하기", "prop": "effects/orb.svg", "face": "happy", "css": "a-sit" },
+    { "id": "quiet", "name": "조용히 앉아 있기", "prop": null, "face": "blink", "css": "a-sit" }
+  ]
+}

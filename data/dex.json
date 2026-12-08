@@ -1,0 +1,404 @@
+{
+  "_comment": "도감 정의. 화면에 보이는 탭은 tabs에 적힌 것만이에요. event와 hidden 기록은 아이템 해금에 쓰이지만 도감에는 보이지 않아요. 의상 도감과 감정 도감은 items.json / emotions.json에서 자동 생성됩니다.",
+  "tabs": [
+    {
+      "id": "doll",
+      "name": "저주인형"
+    },
+    {
+      "id": "outfit",
+      "name": "의상"
+    },
+    {
+      "id": "set",
+      "name": "세트"
+    },
+    {
+      "id": "emotion",
+      "name": "감정"
+    }
+  ],
+  "doll": [
+    {
+      "id": "sleepy",
+      "name": "꾸벅꾸벅 인형",
+      "face": "sleep",
+      "desc": "기력이 다해 앉아서 졸고 있다.",
+      "cond": {
+        "type": "stat",
+        "key": "energy",
+        "lte": 15
+      }
+    },
+    {
+      "id": "basic",
+      "name": "갓 분양된 인형",
+      "face": "default",
+      "desc": "달의 뒷면 상점에서 막 도착했다.",
+      "cond": {
+        "type": "start"
+      }
+    },
+    {
+      "id": "dusty",
+      "name": "꼬질꼬질 인형",
+      "face": "dirty",
+      "desc": "청결이 바닥났을 때. 솜에서 먼지가 난다.",
+      "cond": {
+        "type": "stat",
+        "key": "clean",
+        "lte": 15
+      }
+    },
+    {
+      "id": "sensitive",
+      "name": "예민한 인형",
+      "face": "sensitive",
+      "desc": "기분이 바닥까지 떨어졌다. 건드리면 물지도 모른다.",
+      "cond": {
+        "type": "stat",
+        "key": "mood",
+        "lte": 15
+      }
+    },
+    {
+      "id": "loved",
+      "name": "애착 인형",
+      "face": "love",
+      "desc": "애착이 90을 넘었다. 이제 떨어질 수 없다.",
+      "cond": {
+        "type": "stat",
+        "key": "love",
+        "gte": 90
+      }
+    },
+    {
+      "id": "hungry",
+      "name": "배고픈 인형",
+      "face": "hungry",
+      "desc": "포만감이 바닥까지 떨어졌을 때.",
+      "cond": {
+        "type": "stat",
+        "key": "food",
+        "lte": 15
+      }
+    },
+    {
+      "id": "cursed",
+      "name": "원한 가득한 피눈물 인형",
+      "face": "bloodtears",
+      "desc": "저주력 80 이상. 쌓인 원한이 피눈물로 흐른다.",
+      "cond": {
+        "type": "stat",
+        "key": "curse",
+        "gte": 80
+      }
+    },
+    {
+      "id": "perfect",
+      "name": "완벽하게 태어난 저주인형",
+      "face": "perfect",
+      "desc": "모든 상태가 70 이상. 이마의 세 번째 눈이 떠졌다.",
+      "cond": {
+        "type": "allStats",
+        "gte": 70
+      }
+    }
+  ],
+  "set": [
+    {
+      "id": "blackmagic",
+      "name": "흑마법 세트",
+      "items": [
+        "candles",
+        "cape",
+        "circle",
+        "knife"
+      ],
+      "desc": "오늘 밤 누군가 재채기를 할 것이다."
+    },
+    {
+      "id": "lucky",
+      "name": "행운 세트",
+      "items": [
+        "wreath",
+        "panty",
+        "t1"
+      ],
+      "desc": "운수대통에 행운의 팬티까지."
+    },
+    {
+      "id": "princess",
+      "name": "고딕 공주 세트",
+      "items": [
+        "tiara",
+        "lacepanty",
+        "ribbon"
+      ],
+      "desc": "처음 만난 날의 옷차림."
+    },
+    {
+      "id": "funeral",
+      "name": "토끼 모자 장례식 세트",
+      "items": [
+        "wig",
+        "lacepanty",
+        "cape"
+      ],
+      "desc": "엄숙하지만 모자가 너무 크다."
+    },
+    {
+      "id": "craftsman",
+      "name": "못 박는 장인 세트",
+      "items": [
+        "hammer",
+        "bandage",
+        "circle"
+      ],
+      "desc": "다치면서 배운다."
+    },
+    {
+      "id": "sexysatan",
+      "name": "섹시사탄 세트",
+      "items": [
+        "satan_horns",
+        "satan_outfit"
+      ],
+      "desc": "오늘만큼은 지옥에서 제일 잘나가는 인형."
+    },
+    {
+      "id": "ironmaiden",
+      "name": "아이언 메이든 세트",
+      "items": [
+        "maiden_helmet",
+        "maiden_body"
+      ],
+      "desc": "걸어 다니는 고문 기구. 안에 누가 들었을까?"
+    },
+    {
+      "id": "sneakycat",
+      "name": "앙큼 고양이 세트",
+      "items": [
+        "cat_hood",
+        "cat_body"
+      ],
+      "desc": "새침한 척, 밤마다 몰래 저주를 할퀸다."
+    }
+  ],
+  "event": [
+    {
+      "id": "first_commute",
+      "name": "첫 출근 동행",
+      "icon": "effects/letter.svg",
+      "desc": "평일 아침, 처음으로 함께 출근했다."
+    },
+    {
+      "id": "dawn_doll",
+      "name": "새벽의 저주인형",
+      "icon": "effects/moon.svg",
+      "desc": "새벽 2시에서 5시 사이, 둘 다 깨어 있었다."
+    },
+    {
+      "id": "corner_resident",
+      "name": "모니터 구석의 주민",
+      "icon": "effects/sparkle.svg",
+      "desc": "화면 구석에 자리를 잡았다."
+    },
+    {
+      "id": "secret_nap",
+      "name": "주인님 몰래 낮잠",
+      "icon": "effects/zzz.svg",
+      "desc": "한낮에 몰래 잠들었다."
+    },
+    {
+      "id": "no_work",
+      "name": "일하기 싫은 인형",
+      "icon": "effects/dust.svg",
+      "desc": "월요일 오전. 인형도 일하기 싫다."
+    },
+    {
+      "id": "wait_leave",
+      "name": "퇴근을 기다리는 인형",
+      "icon": "effects/heart.svg",
+      "desc": "평일 저녁, 퇴근 시간을 같이 기다렸다."
+    },
+    {
+      "id": "monitor_bless",
+      "name": "모니터에 깃든 축복",
+      "icon": "effects/star.svg",
+      "desc": "기분 좋은 인형이 모니터에 축복을 걸었다."
+    },
+    {
+      "id": "survived",
+      "name": "오늘도 살아남았다",
+      "icon": "effects/heart.svg",
+      "desc": "밤 10시 이후까지 하루를 버텼다."
+    },
+    {
+      "id": "night_candle",
+      "name": "밤의 양초",
+      "icon": "props/candle.png",
+      "desc": "밤 9시가 넘도록 함께 있었다. 촛불 머리띠를 얻었다."
+    },
+    {
+      "id": "dawn_sleep",
+      "name": "이불 속 인형",
+      "icon": "effects/blanket.svg",
+      "desc": "새벽에 이불을 덮고 잠들었다."
+    },
+    {
+      "id": "clover_found",
+      "name": "구석의 클로버",
+      "icon": "effects/clover.svg",
+      "desc": "화면 구석에서 네잎클로버를 발견했다."
+    },
+    {
+      "id": "letter",
+      "name": "작은 편지",
+      "icon": "effects/letter.svg",
+      "desc": "인형이 몰래 편지를 건넸다."
+    },
+    {
+      "id": "self_talisman",
+      "name": "혼자 만든 부적",
+      "icon": "items/t2.png",
+      "desc": "인형이 혼자 부적을 만들었다."
+    },
+    {
+      "id": "special_ribbon",
+      "name": "기념일의 리본",
+      "icon": "items/ribbon_gold.png",
+      "desc": "특별한 날, 황금 리본을 달았다."
+    },
+    {
+      "id": "welcome_back",
+      "name": "오랜만이에요",
+      "icon": "effects/heart.svg",
+      "desc": "하루 넘게 떨어져 있다가 다시 만났다."
+    },
+    {
+      "id": "focus_first",
+      "name": "첫 집중 동행",
+      "icon": "effects/book.svg",
+      "desc": "처음으로 집중 시간을 함께 끝냈다."
+    },
+    {
+      "id": "ev_newyear",
+      "name": "새해",
+      "icon": "effects/star.svg",
+      "desc": "새해을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_valentine",
+      "name": "발렌타인데이",
+      "icon": "effects/star.svg",
+      "desc": "발렌타인데이을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_whiteday",
+      "name": "화이트데이",
+      "icon": "effects/star.svg",
+      "desc": "화이트데이을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_aprilfools",
+      "name": "만우절",
+      "icon": "effects/star.svg",
+      "desc": "만우절을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_friday13",
+      "name": "13일의 금요일",
+      "icon": "effects/star.svg",
+      "desc": "13일의 금요일을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_halloween",
+      "name": "할로윈",
+      "icon": "effects/star.svg",
+      "desc": "할로윈을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_xmaseve",
+      "name": "크리스마스 이브",
+      "icon": "effects/star.svg",
+      "desc": "크리스마스 이브을(를) 함께 보냈다."
+    },
+    {
+      "id": "ev_christmas",
+      "name": "크리스마스",
+      "icon": "effects/star.svg",
+      "desc": "크리스마스을(를) 함께 보냈다."
+    }
+  ],
+  "hidden": [
+    {
+      "id": "rage",
+      "name": "짜증 폭발",
+      "icon": "effects/dust.svg",
+      "desc": "짧은 시간에 10번 넘게 찔렀다."
+    },
+    {
+      "id": "pet100",
+      "name": "끈질긴 쓰다듬",
+      "icon": "effects/heart.svg",
+      "desc": "100번 쓰다듬었다."
+    },
+    {
+      "id": "fullmoon",
+      "name": "보름달의 인형",
+      "icon": "effects/moon.svg",
+      "desc": "보름달이 뜬 밤에 함께 있었다."
+    },
+    {
+      "id": "midnight_ritual",
+      "name": "자정의 의식",
+      "icon": "effects/orb.svg",
+      "desc": "자정 무렵에 원한을 바쳤다."
+    },
+    {
+      "id": "grudge100",
+      "name": "원한 백 그릇",
+      "icon": "effects/orb.svg",
+      "desc": "원한을 100번 먹었다."
+    },
+    {
+      "id": "dizzy",
+      "name": "멀미 나는 인형",
+      "icon": "effects/star.svg",
+      "desc": "30번 넘게 들어 옮겨졌다."
+    },
+    {
+      "id": "focus10",
+      "name": "성실한 동료",
+      "icon": "effects/book.svg",
+      "desc": "집중 시간을 10번 끝냈다."
+    },
+    {
+      "id": "squish100",
+      "name": "말랑말랑 장인",
+      "icon": "effects/heart.svg",
+      "desc": "인형을 100번 주물렀다."
+    },
+    {
+      "id": "nail10",
+      "name": "못 박는 밤",
+      "icon": "items/nail.png",
+      "desc": "부적을 나무에 10번 박았다."
+    },
+    {
+      "id": "ritual5",
+      "name": "의식의 주최자",
+      "icon": "items/circle.png",
+      "desc": "둥글게 저주 의식을 5번 열었다."
+    }
+  ],
+  "specialDates": [
+    "01-01",
+    "02-14",
+    "03-14",
+    "10-31",
+    "12-24",
+    "12-25"
+  ]
+}

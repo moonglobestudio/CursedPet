@@ -1,0 +1,52 @@
+{
+  "_comment": "캐릭터 본체 정의. 표정 키(코드에서 쓰는 이름) → 그림 파일. 같은 그림을 여러 키에 써도 됩니다. width/height는 원본 PNG 크기(모든 옷 좌표의 기준).",
+  "base": "character/doll_base.png",
+  "width": 348,
+  "height": 449,
+  "faces": {
+    "default": "faces/default.png",
+    "blink": "faces/closed.png",
+    "sleep": "faces/closed.png",
+    "tired": "faces/tired.png",
+    "yawn": "faces/tired.png",
+    "sad": "faces/sensitive.png",
+    "angry": "faces/annoyed.png",
+    "suspicious": "faces/suspicious.png",
+    "happy": "faces/happy.png",
+    "love": "faces/love.png",
+    "surprised": "faces/surprised.png",
+    "eat": "faces/eat.png",
+    "dirty": "faces/dirty.png",
+    "sensitive": "faces/sensitive.png",
+    "hungry": "faces/hungry.png",
+    "bloodtears": "faces/bloodtears.png",
+    "perfect": "faces/perfect.png"
+  },
+  "hitbox": {
+    "x": 30,
+    "y": 20,
+    "w": 288,
+    "h": 420
+  },
+  "headArea": {
+    "x": 40,
+    "y": 30,
+    "w": 268,
+    "h": 200
+  },
+  "mouth": {
+    "x": 174,
+    "y": 195
+  },
+  "window": {
+    "widthRatio": 1.9,
+    "heightRatio": 1.75,
+    "footPad": 0.08
+  },
+  "sizes": {
+    "small": 100,
+    "normal": 160,
+    "large": 240,
+    "xlarge": 320
+  }
+}

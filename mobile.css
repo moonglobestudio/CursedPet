@@ -1,0 +1,20 @@
+/* 스마트폰 버전에서 인형·팝업 화면에 더하는 모양 */
+html.mobile body { font-size: 14px; -webkit-tap-highlight-color: transparent; }
+html.mobile .win { inset: 0 !important; border: 0; border-radius: 0; box-shadow: none; }
+html.mobile .bar { padding: max(12px, env(safe-area-inset-top)) 10px 8px 16px; }
+html.mobile .bar h1 { font-size: 17px; }
+html.mobile .x { width: 44px; height: 44px; }
+html.mobile main { padding: 14px 14px max(20px, env(safe-area-inset-bottom)); -webkit-overflow-scrolling: touch; }
+html.mobile .btn { min-height: 42px; }
+html.mobile input, html.mobile select, html.mobile textarea { font-size: 16px; }
+html.mobile body.menu main { overflow-y: auto; }
+html.mobile .cards { grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+/* 백업 창 */
+.m-modal { position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,.6); display: grid; place-items: center; padding: 18px; }
+.m-box { width: 100%; max-width: 420px; background: #221b1d; color: #fbf3e6; border-radius: 18px; padding: 16px; display: grid; gap: 10px; box-shadow: 0 0 0 2px #d6427e; }
+.m-box b { font-size: 16px; color: #ef6c9c; }
+.m-box p { margin: 0; font-size: 13.5px; line-height: 1.5; color: #e9dde1; }
+.m-box textarea { width: 100%; background: #171213; color: #fbf3e6; border: 1px solid #3a2f32; border-radius: 10px; padding: 8px; font-size: 13px; user-select: text; -webkit-user-select: text; }
+.m-box .row { display: flex; gap: 8px; justify-content: flex-end; }
+/* 인형 화면: 배경은 바깥 앱이 그려요 */
+html.mobile #hit { touch-action: none; }

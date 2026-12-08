@@ -1,0 +1,50 @@
+{
+  "_comment": "옷장 아이템. 좌표(x, y, w)는 인형 원본 이미지(348x449) 기준 픽셀. z가 클수록 위에 그려짐. 인형 본체 z=20, 얼굴 z=40. unlock 종류: start | event | emotion | stat | counter | buy | date",
+  "categories": [
+    { "id": "head", "name": "머리 장식" },
+    { "id": "face", "name": "얼굴 장식" },
+    { "id": "outfit", "name": "의상" },
+    { "id": "accessory", "name": "액세서리" },
+    
+    { "id": "charm", "name": "부적" },
+    { "id": "effect", "name": "특수 효과" }
+  ],
+  "items": [
+    { "id": "wig", "name": "토끼 모자", "category": "head", "slot": "hair", "desc": "분홍 리본이 콕콕 박힌 까만 토끼 모자.", "layers": [{ "src": "items/wig.png", "x": -1, "y": -76, "w": 351, "z": 60 }], "unlock": { "type": "start" } },
+    { "id": "tiara", "name": "리본 머리띠", "category": "head", "slot": "head", "desc": "검은 레이스 머리띠에 커다란 분홍 리본.", "layers": [{ "src": "items/tiara.png", "x": 52, "y": 5, "w": 243, "z": 70 }], "unlock": { "type": "start" } },
+    { "id": "satan_horns", "name": "섹시사탄 뿔", "category": "head", "slot": "head", "desc": "검은 뽀글 머리 위로 솟은 붉은 뿔.", "layers": [{ "src": "items/satan_horns.png", "x": 9, "y": -2, "w": 327, "z": 72} ], "unlock": { "type": "counter", "key": "cursesSent", "gte": 4, "hint": "저주 쿠키를 4번 날려 보내기" } },
+    { "id": "maiden_helmet", "name": "아이언 메이든 투구", "category": "head", "slot": "head", "desc": "차가운 얼굴이 대신 웃어 준다.", "layers": [{ "src": "items/maiden_helmet.png", "x": -6, "y": -80, "w": 358, "z": 76} ], "unlock": { "type": "counter", "key": "rituals", "gte": 6, "hint": "저주 의식 6번 끝내기" } },
+    {"id": "cat_hood", "name": "앙큼 고양이 모자", "category": "head", "slot": "head", "desc": "박쥐 날개 달린 보라 고양이. 송곳니가 앙큼하다.", "layers": [{"src": "items/cat_hood.png", "x": -21, "y": -69, "w": 388, "z": 74}], "unlock": {"type": "buy", "price": 8}},
+    { "id": "candles", "name": "촛불 머리띠", "category": "head", "slot": "head", "desc": "밤이 되면 저절로 불이 붙는다.", "layers": [{ "src": "items/candles.png", "x": 26, "y": 12, "w": 299, "z": 70 }], "unlock": { "type": "event", "id": "night_candle", "hint": "밤 9시 이후에 함께 있어 보세요" } },
+    { "id": "wreath", "name": "클로버 화관", "category": "head", "slot": "head", "desc": "화면 구석에서 주운 행운으로 엮었다.", "layers": [{ "src": "items/wreath.png", "x": -1, "y": 28, "w": 354, "z": 70 }], "unlock": { "type": "event", "id": "clover_found", "hint": "인형이 무언가를 주워 올 때가 있어요" } },
+    { "id": "ribbon_gold", "name": "기념일 황금 리본", "category": "head", "slot": "head2", "desc": "특별한 날에만 나타나는 리본.", "layers": [{ "src": "items/ribbon_gold.png", "x": 215, "y": 32, "w": 95, "z": 72 }], "unlock": { "type": "event", "id": "special_ribbon", "hint": "특별한 날짜에 실행해 보세요" } },
+    { "id": "moonpin", "name": "초승달 머리핀", "category": "head", "slot": "head2", "desc": "새벽 달빛을 접어 만든 핀.", "layers": [{ "src": "effects/moon.svg", "x": 40, "y": 48, "w": 58, "z": 72 }], "unlock": { "type": "event", "id": "dawn_doll", "hint": "새벽에 깨어 있어 보세요" } },
+
+    { "id": "bandage", "name": "리본 반창고", "category": "face", "slot": "patch", "desc": "처음 수선받은 날의 기념품.", "layers": [{ "src": "items/bandage.png", "x": 222, "y": 104, "w": 64, "z": 46 }], "unlock": { "type": "counter", "key": "repairs", "gte": 1, "hint": "인형을 수선해 주세요" } },
+
+    { "id": "cape", "name": "박쥐 날개 케이프", "category": "outfit", "slot": "outfit", "desc": "리본이 잔뜩 달린 검은 케이프.", "layers": [{ "src": "items/cape.png", "x": 17, "y": 207, "w": 311, "z": 30 }], "unlock": { "type": "start" } },
+    { "id": "satan_outfit", "name": "섹시사탄 의상", "category": "outfit", "slot": "outfit", "desc": "붉은 초승달 깃에 검은 털 방울.", "layers": [{ "src": "items/satan_outfit.png", "x": 70, "y": 245, "w": 208, "z": 32} ], "unlock": { "type": "counter", "key": "cursesSent", "gte": 4, "hint": "저주 쿠키를 4번 날려 보내기" } },
+    { "id": "maiden_body", "name": "아이언 메이든 몸통", "category": "outfit", "slot": "outfit", "desc": "가시 돋친 문 안쪽에 미운 얼굴을 넣어 둘 수 있다.", "layers": [{ "src": "items/maiden_body.png", "x": -27, "y": 206, "w": 401, "z": 34} ], "photo": { "x": 97, "y": 262, "w": 154 }, "unlock": { "type": "counter", "key": "rituals", "gte": 6, "hint": "저주 의식 6번 끝내기" } },
+    {"id": "cat_body", "name": "앙큼 고양이 옷", "category": "outfit", "slot": "outfit", "desc": "하트 털옷에 젤리 발바닥, 그물 스타킹까지.", "layers": [{"src": "items/cat_body.png", "x": -4, "y": 222, "w": 354, "z": 33}], "unlock": {"type": "buy", "price": 10}},
+    { "id": "lacepanty", "name": "검은 레이스 팬티", "category": "outfit", "slot": "bottom", "desc": "분홍 리본이 달린 검은 프릴 팬티.", "layers": [{ "src": "items/lacepanty.png", "x": 52, "y": 294, "w": 251, "z": 25 }], "unlock": { "type": "start" } },
+    { "id": "panty", "name": "행운의 팬티", "category": "outfit", "slot": "bottom", "desc": "입으면 운이 좋아진다는 소문.", "layers": [{ "src": "items/panty.png", "x": 53, "y": 295, "w": 249, "z": 25 }], "unlock": { "type": "counter", "key": "feeds", "gte": 5, "hint": "원한 먹이기 5번" } },
+
+    { "id": "ribbon", "name": "리본 끈", "category": "outfit", "slot": "chest", "desc": "가슴팍을 X자로 여민 분홍 끈.", "layers": [{ "src": "items/ribbon.png", "x": 124, "y": 244, "w": 97, "z": 36 }], "unlock": { "type": "start" } },
+
+    { "id": "knife", "name": "피 묻은 칼", "category": "accessory", "slot": "hand", "desc": "케첩이라고 우기는 중.", "layers": [{ "src": "items/knifeR.png", "x": 305, "y": 162, "w": 67, "z": 90 }], "unlock": { "type": "stat", "key": "curse", "gte": 40, "hint": "저주력 40 이상" } },
+    { "id": "knives", "name": "쌍칼", "category": "accessory", "slot": "hand", "desc": "양손이 바쁜 인형.", "layers": [{ "src": "items/knifeR.png", "x": 305, "y": 162, "w": 67, "z": 90 }, { "src": "items/knifeL.png", "x": -24, "y": 175, "w": 68, "z": 90 }], "unlock": { "type": "stat", "key": "curse", "gte": 80, "hint": "저주력 80 이상" } },
+    { "id": "hammer", "name": "망치와 못", "category": "accessory", "slot": "hand", "desc": "한 손엔 망치, 한 손엔 못. 손잡이가 분홍색.", "layers": [{ "src": "items/hammer.png", "x": -16, "y": 192, "w": 61, "z": 90 }, { "src": "items/nail.png", "x": 302, "y": 206, "w": 51, "z": 90 }], "unlock": { "type": "buy", "price": 10, "hint": "구슬 10개로 교환" } },
+    { "id": "gold", "name": "쪽쪽이", "category": "face", "slot": "mouth", "desc": "열심히 일한 주인님이 물려 준 노란 쪽쪽이. 조용해진다.", "layers": [{ "src": "items/pacifier.png", "x": 137, "y": 166, "w": 76, "z": 90 }], "unlock": { "type": "counter", "key": "focusSessions", "gte": 1, "hint": "작업 동반 모드를 한 번 끝까지" } },
+
+    { "id": "t1", "name": "운수대통 부적", "category": "charm", "slot": "forehead", "desc": "오늘 하루 운이 트인다.", "layers": [{ "src": "items/t1.png", "x": 139, "y": 80, "w": 70, "z": 80, "rot": -4 }], "unlock": { "type": "start" } },
+    { "id": "t2", "name": "무병장수 부적", "category": "charm", "slot": "forehead", "desc": "아프지 말고 오래오래.", "layers": [{ "src": "items/t2.png", "x": 139, "y": 80, "w": 70, "z": 80, "rot": 3 }], "unlock": { "type": "event", "id": "self_talisman", "hint": "인형이 혼자 부적을 만들 때가 있어요" } },
+    { "id": "t3", "name": "소원성취 부적", "category": "charm", "slot": "forehead", "desc": "하나쯤은 이루어진다.", "layers": [{ "src": "items/t3.png", "x": 139, "y": 80, "w": 70, "z": 80, "rot": -2 }], "unlock": { "type": "counter", "key": "grudges", "gte": 5, "hint": "원한일기 5번 바치기" } },
+    { "id": "t4", "name": "복세편살 부적", "category": "charm", "slot": "forehead", "desc": "복잡한 세상 편하게 살자.", "layers": [{ "src": "items/t4.png", "x": 139, "y": 80, "w": 70, "z": 80, "rot": 4 }], "unlock": { "type": "buy", "price": 15, "hint": "구슬 15개로 교환" } },
+
+    { "id": "circle", "name": "마법진", "category": "effect", "slot": "floor", "desc": "발밑에서 은은하게 빛난다.", "layers": [{ "src": "items/circle.png", "x": -57, "y": 372, "w": 460, "z": 5, "glow": true }], "unlock": { "type": "stat", "key": "curse", "gte": 60, "hint": "저주력 60 이상" } },
+    { "id": "aura_sparkle", "name": "반짝이 오라", "category": "effect", "slot": "aura", "desc": "주변에 분홍 별가루가 날린다.", "effect": "sparkle", "layers": [], "unlock": { "type": "stat", "key": "love", "gte": 80, "hint": "애착 80 이상" } },
+    { "id": "aura_heart", "name": "하트 오라", "category": "effect", "slot": "aura", "desc": "사랑받는 인형의 증거.", "effect": "heart", "layers": [], "unlock": { "type": "counter", "key": "pets", "gte": 50, "hint": "50번 쓰다듬기" } },
+    { "id": "aura_clover", "name": "클로버 오라", "category": "effect", "slot": "aura", "desc": "행운이 동동 떠다닌다.", "effect": "clover", "layers": [], "unlock": { "type": "buy", "price": 20, "hint": "구슬 20개로 교환" } }
+  ],
+  "defaultEquipped": {}
+}

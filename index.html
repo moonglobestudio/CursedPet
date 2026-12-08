@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>나만의 작은 저주인형</title>
+<meta name="claude:search" content="바탕화면 펫으로 만든 저주인형을 스마트폰 세로 화면에서 키우는 다마고치형 게임. 인형을 쓰다듬고 원한을 먹이고 목욕시키고 재우며, 옷을 입히고 도감을 모으고 원한일기와 저주 쿠키, 미니게임을 즐겨요. 검정과 진분홍의 고딕 귀여움 스타일.">
+<meta name="theme-color" content="#0e080c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <img class="logo" src="icons/logo.png" alt="저주인형">
+      <div class="who"><b id="name">저주미</b><span id="days">함께한 지 1일</span></div>
+      <span class="coin" id="coins">구슬 0</span>
+    </header>
+    <section class="stats" id="stats" aria-label="인형 상태"></section>
+    <main class="stage" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <iframe id="pet" title="저주인형" src="src/renderer/pet/index.html"></iframe>
+      <p class="loading" id="loading">인형을 깨우는 중…</p>
+    </main>
+    <nav class="quick" aria-label="돌보기">
+      <button type="button" data-act="pet"><img src="assets/effects/sparkle.svg" alt="">쓰다듬기</button>
+      <button type="button" data-act="feed"><img src="assets/effects/orb.svg" alt="">원한 먹이기</button>
+      <button type="button" data-act="bath"><img src="assets/effects/bubble.svg" alt="">목욕</button>
+      <button type="button" data-act="repair"><img src="assets/effects/needle.svg" alt="">수선</button>
+      <button type="button" data-act="sleep" id="sleepBtn"><img src="assets/effects/zzz.svg" alt=""><span>재우기</span></button>
+    </nav>
+    <nav class="tabbar" aria-label="메뉴">
+      <button type="button" data-open="diary"><img src="assets/effects/letter.svg" alt="">원한일기</button>
+      <button type="button" data-open="closet"><img src="assets/items/tiara.png" alt="">옷장</button>
+      <button type="button" data-open="fortune" class="cookie"><img src="assets/props/fortune_cookie.png" alt="">저주 쿠키<i id="cookieNew" hidden>NEW</i></button>
+      <button type="button" data-open="dex"><img src="assets/effects/book.svg" alt="">도감</button>
+      <button type="button" data-open="menu"><img src="assets/effects/moon.svg" alt="">더보기</button>
+    </nav>
+  </div>
+  <div class="sheets" id="sheets"></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <script>window.module = { exports: {} };</script>
+  <script src="src/main/game.js"></script>
+  <script>window.game = window.module.exports;</script>
+  <script src="host.js"></script>
+</body>
+</html>
