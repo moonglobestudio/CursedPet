@@ -433,7 +433,7 @@ body.plush .doll-stage .layer.glow { filter: none; }
 .ck-lead { text-align: center; font-weight: 700; margin: 4px 0 6px; line-height: 1.5; }
 .ck-stage { position: relative; height: 250px; display: grid; place-items: center; cursor: pointer; }
 .ck-stage.slip { height: 300px; cursor: default; }
-.ck-cookie { position: relative; width: 250px; height: 197px; }
+.ck-cookie { position: relative; width: 280px; height: 179px; }
 .ck-cookie .ck-half { position: absolute; inset: 0; width: 100%; transition: transform .6s cubic-bezier(.2,.9,.3,1.3), opacity .4s; }
 .ck-half.l { clip-path: inset(0 50% 0 0); }
 .ck-half.r { clip-path: inset(0 0 0 50%); }
@@ -529,7 +529,16 @@ body.plush .doll-stage .layer.glow { filter: none; }
 .r-sinner.lit .r-burnable { filter: drop-shadow(0 6px 14px rgba(240,90,160,.45)); }
 .r-sinner.boiling .r-burnable { filter: drop-shadow(0 8px 26px rgba(255,110,170,.75)); animation: potshake .18s linear infinite; }
 @keyframes potshake { 50% { transform: translateX(1px) rotate(.4deg); } }
-.r-bound.sink > .r-bound-part:first-child, .r-bound.sink > .r-face { transition: transform 2.4s cubic-bezier(.5,0,.6,1); transform: translateY(92%); }
-.r-bound.sink > .r-face { transform: translateY(75%); }
 .r-bubble { position: absolute; top: 4%; width: var(--s, 8%); pointer-events: none; z-index: 5; animation: bubup 1.5s ease-out forwards; }
 @keyframes bubup { 0% { transform: translate(0, 40%) scale(.3); opacity: 0; } 20% { opacity: 1; } 85% { opacity: 1; transform: translate(var(--dx, 0), -260%) scale(1); } 100% { transform: translate(var(--dx, 0), -300%) scale(1.4); opacity: 0; } }
+
+/* 그림 속 얼굴 모양 그대로 사진을 넣는 자리 */
+.r-face.masked { border-radius: 0; box-shadow: none; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; }
+.r-face.masked.empty { animation: maskhint 1.8s ease-in-out infinite; }
+@keyframes maskhint { 0%,100% { background: rgba(239,108,156,.08); } 50% { background: rgba(239,108,156,.45); } }
+/* 솥단지 아래 장작불 */
+.r-cfire { position: absolute; pointer-events: none; z-index: 2; transform-origin: 50% 100%; animation: cfire .5s ease-in-out infinite alternate; }
+.r-cfire.big { animation: cfireBig .35s ease-in-out infinite alternate; filter: drop-shadow(0 0 18px rgba(255,90,160,.7)); }
+@keyframes cfire { from { transform: scale(.82,.78); } to { transform: scale(.86,.86); } }
+@keyframes cfireBig { from { transform: scale(1,.98); } to { transform: scale(1.06,1.1); } }
+.r-sinner.sunk .r-face { transition: opacity 1.6s ease-in; opacity: 0; }

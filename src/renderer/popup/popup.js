@@ -1130,13 +1130,18 @@
 
   // 제물대 3종: 그림, 무대에서의 너비, 바닥 높이, 얼굴(사진) 자리, 묶인 몸 자리, 끝맺음 연출
   const TARGETS = {
-    maiden: { name: '아이언 메이든', img: 'props/iron_maiden.png', w: 0.44, base: 0.45, face: { l: 37.8, t: 16.3, w: 25 }, end: 'tears', eyes: [[46.6, 26.8], [54.1, 26.8]] },
-    // 제단: 갈색 마대자루에 묶여 누운 모습 (가로 그림이라 돌리지 않아요)
-    altar: { name: '제단', img: 'props/altar.png', w: 0.46, base: 0, bound: { back: { src: 'props/sack_back.png', l: 22.3, t: 1.8, w: 53.3 }, front: { src: 'props/sack_front.png', t: 23.1 }, l: 32, t: 9, w: 36, rot: 0, ratio: '439 / 650', face: { l: 23.2, t: 4.4, w: 52 } }, end: 'satan' },
-    stake: { name: '화형대', img: 'props/stake.png', w: 0.4, base: 0.6, bound: { back: { src: 'props/stake_bound.png', l: 0, t: 0, w: 100 }, front: { src: 'props/stake_front.png', t: 17.83 }, l: 36.75, t: 8.65, w: 29.64, rot: 0, ratio: '246 / 628', face: { l: 18.7, t: 1.1, w: 62 } }, end: 'burn' },
-    // 사탄의 솥단지: 물약 위로 머리만 빼꼼 → 장작을 넣으면 불이 붙고 활활 끓어요
-    cauldron: { name: '사탄의 솥단지', img: 'props/cauldron.png', w: 0.46, base: 0.3, bound: { back: { src: 'props/sack_back.png', l: 32, t: -15.3, w: 36 }, front: { src: 'props/cauldron_front.png', t: 17.36 }, l: 0, t: 0, w: 100, rot: 0, ratio: '508 / 507', face: { l: 32.6, t: -12.75, w: 35 } }, end: 'boil',
-      states: ['props/cauldron', 'props/cauldron_lit', 'props/cauldron_boil'], logs: { l: 8.07, t: 77.32, w: 84.25 } }
+    maiden: { name: '아이언 메이든', img: 'props/iron_maiden.png', w: 0.44, base: 0.45, face: { l: 40.3, t: 20.87, w: 21.21 }, end: 'tears', eyes: [[46.97, 28.14], [54.85, 28.14]] },
+    // 제단: 머리만 내민 보따리를 제단 위에 올려요. 사진은 흰 얼굴 모양 그대로 들어가요
+    altar: { name: '제단', img: 'props/altar.png', w: 0.46, base: 0, bound: { img: 'props/sack.png', l: 33, t: 14.6, w: 34, rot: 0, ratio: '448 / 564', face: { l: 28.13, t: 2.3, w: 43.53, mask: 'props/sack_face.png', ratio: '195 / 143' } }, end: 'satan' },
+    // 화형대: 기둥에 묶인 제물만 따로 떼어 두어서, 불타면 제물만 재가 되고 기둥은 남아요
+    stake: { name: '화형대', img: 'props/stake.png', w: 0.4, base: 0.6, bound: { img: 'props/stake_figure.png', l: 34.92, t: 9.4, w: 30.16, rot: 0, ratio: '260 / 634', face: { l: 20.77, t: 0.79, w: 58.46, mask: 'props/stake_face.png', ratio: '152 / 140' } }, end: 'burn' },
+    // 사탄의 솥단지: 눈 감은 솥 → 장작을 넣으면 실눈 → 활활 끓으면 눈을 번쩍, 머리는 점점 잠겨요
+    cauldron: { name: '사탄의 솥단지', img: 'props/cauldron.png', w: 0.46, base: 0.3, end: 'boil',
+      states: [
+        { img: 'props/cauldron.png', face: { l: 36.5, t: 19.69, w: 26, mask: 'props/cauldron_face0.png', ratio: '156 / 132' } },
+        { img: 'props/cauldron_lit.png', face: { l: 36.5, t: 26.25, w: 26, mask: 'props/cauldron_face1.png', ratio: '156 / 103' } },
+        { img: 'props/cauldron_boil.png', face: { l: 38.33, t: 34.38, w: 23.67, mask: 'props/cauldron_face2.png', ratio: '142 / 46' } }],
+      fire: { l: 15, t: 60.3, w: 70 }, logs: { l: 15, t: 84.2, w: 70 } }
   };
 
   views.ritual = {
@@ -1231,6 +1236,7 @@
         onclick: () => { this.select(k); api.setSettings({ ritualTarget: k }); } }, h('img', { class: 'pick-ico', src: url(TARGETS[k].img), alt: '' }), TARGETS[k].name)));
       this.status.textContent = T.name + '을(를) 눌러 얼굴 사진을 넣고 의식을 시작하세요';
       const body = this.bodyImg = h('img', { class: 'r-body', src: url(T.img), alt: '' });
+      if (T.states) T.face = T.states[0].face;
       if (T.bound) {
         const B = T.bound;
         if (B.front) {
@@ -1241,13 +1247,13 @@
           Object.assign(front.style, { left: '0', top: B.front.t + '%', width: '100%' });
           this.boundEl = h('div', { class: 'r-bound layered' }, back, this.face, front);
         } else {
-          this.boundEl = h('div', { class: 'r-bound' }, h('img', { class: 'r-bound-img', src: url(B.svg), alt: '' }), this.face);
+          this.boundEl = h('div', { class: 'r-bound' }, h('img', { class: 'r-bound-img', src: url(B.img || B.svg), alt: '' }), this.face);
         }
         Object.assign(this.boundEl.style, { left: T.bound.l + '%', top: T.bound.t + '%', width: T.bound.w + '%', aspectRatio: T.bound.ratio, transform: 'rotate(' + T.bound.rot + 'deg)' });
-        Object.assign(this.face.style, { left: T.bound.face.l + '%', top: T.bound.face.t + '%', width: T.bound.face.w + '%' });
+        this.placeFace(T.bound.face);
       } else {
         this.boundEl = null;
-        Object.assign(this.face.style, { left: T.face.l + '%', top: T.face.t + '%', width: T.face.w + '%' });
+        this.placeFace(T.face);
       }
       this.burnable = h('div', { class: 'r-burnable' }, body, this.boundEl || this.face);
       const parts = [this.burnable, this.fire, this.ash, this.tears];
@@ -1258,6 +1264,14 @@
       this.sinner.dataset.target = key;
       this.reset();
       this.paintPhoto();
+    },
+    // 얼굴 사진 자리: 동그라미, 또는 그림 속 얼굴 모양(mask) 그대로
+    placeFace(F) {
+      const st = this.face.style;
+      Object.assign(st, { left: F.l + '%', top: F.t + '%', width: F.w + '%', aspectRatio: F.ratio || '1' });
+      this.face.classList.toggle('masked', !!F.mask);
+      const m = F.mask ? 'url("' + url(F.mask) + '")' : '';
+      st.webkitMaskImage = m; st.maskImage = m;
     },
     volBox() {
       const vol = h('input', { type: 'range', min: '0', max: '100', step: '5', value: String(S.settings.ritualVolume ?? 70), 'aria-label': '노래 소리 크기' });
@@ -1436,8 +1450,8 @@
     // 사탄의 솥단지: 장작 하나 툭 → 불 붙음 → 장작 하나 더 툭 → 활활, 물약이 끓고 죄인이 가라앉아요
     setCauldron(i) {
       const st = this.T.states; if (!st) return;
-      this.bodyImg.src = url(st[i] + '.png');
-      if (this.frontImg) this.frontImg.src = url(st[i] + '_front.png');
+      this.bodyImg.src = url(st[i].img);
+      this.placeFace(st[i].face);
     },
     throwLog(first) {
       const L = this.T.logs;
@@ -1447,17 +1461,24 @@
       this.music.thud();
       return lg;
     },
+    showCauldronFire(big) {
+      const F = this.T.fire;
+      if (!this.cfire) this.cfire = h('img', { class: 'r-cfire', src: url('props/cauldron_fire.png'), alt: '' });
+      Object.assign(this.cfire.style, { left: F.l + '%', top: F.t + '%', width: F.w + '%' });
+      this.cfire.classList.toggle('big', !!big);
+      if (!this.cfire.parentNode) this.sinner.appendChild(this.cfire);
+    },
     boil() {
       if (this.burnt) return;
       this.burnt = true;
       const T = this.boilT = [];
       const later = (ms, fn) => T.push(setTimeout(() => { if (this.ended) fn(); }, ms));
       this.throwLog(true);
-      later(650, () => { this.fire.replaceChildren(); this.setCauldron(1); this.sinner.classList.add('lit'); this.status.textContent = '불이 붙었어요… 장작 하나 더!'; this.music.burn(5.5); });
+      later(650, () => { this.fire.replaceChildren(); this.showCauldronFire(false); this.setCauldron(1); this.sinner.classList.add('lit'); this.status.textContent = '불이 붙었어요… 솥단지가 실눈을 떠요. 장작 하나 더!'; this.music.burn(5.5); });
       later(1500, () => this.throwLog(false));
       later(2150, () => {
-        this.fire.replaceChildren(); this.setCauldron(2); this.sinner.classList.add('boiling');
-        this.status.textContent = '활활 타올라요! 솥단지가 보글보글…';
+        this.fire.replaceChildren(); this.showCauldronFire(true); this.setCauldron(2); this.sinner.classList.add('boiling');
+        this.status.textContent = '활활 타올라요! 솥단지가 눈을 번쩍 떴어요…';
         this.music.blub(3.5);
         const r = this.sinner;
         this.bubT = setInterval(() => {
@@ -1468,16 +1489,16 @@
           r.appendChild(b);
         }, 260);
       });
-      later(3000, () => { if (this.boundEl) this.boundEl.classList.add('sink'); });
+      later(3400, () => { this.sinner.classList.add('sunk'); });
       later(5600, () => { clearInterval(this.bubT); this.status.textContent = '푹 고아졌어요… 원한이 보글보글 녹아내렸어요'; });
     },
     reset() {
       this.ended = false; this.burnt = false;
       clearInterval(this.dripT); clearInterval(this.bubT); (this.boilT || []).forEach(clearTimeout); this.boilT = [];
       this.sinner.querySelectorAll('.r-bubble').forEach((b) => b.remove());
-      this.sinner.classList.remove('lit', 'boiling');
+      this.sinner.classList.remove('lit', 'boiling', 'sunk');
+      if (this.cfire) this.cfire.remove();
       if (this.T && this.T.states) this.setCauldron(0);
-      if (this.boundEl) this.boundEl.classList.remove('sink');
       this.sinner.classList.remove('burning', 'crumble', 'ashes', 'bow', 'weeping', 'summon');
       this.fire.replaceChildren(); this.tears.replaceChildren();
       this.dark.classList.remove('on');
