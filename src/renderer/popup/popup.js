@@ -1132,7 +1132,7 @@
   const TARGETS = {
     maiden: { name: '아이언 메이든', img: 'props/iron_maiden.png', w: 0.44, base: 0.45, face: { l: 40.3, t: 20.87, w: 21.21 }, end: 'tears', eyes: [[46.97, 28.14], [54.85, 28.14]] },
     // 제단: 머리만 내민 보따리를 제단 위에 올려요. 사진은 흰 얼굴 모양 그대로 들어가요
-    altar: { name: '제단', img: 'props/altar.png', w: 0.46, base: 0, bound: { img: 'props/sack.png', l: 33, t: 14.6, w: 34, rot: 0, ratio: '448 / 564', face: { l: 28.13, t: 2.3, w: 43.53, mask: 'props/sack_face.png', ratio: '195 / 143' } }, end: 'satan' },
+    altar: { name: '제단', img: 'props/altar.png', w: 0.46, base: 0, bound: { img: 'props/sack.png', l: 33, t: 18.9, w: 34, rot: 0, ratio: '448 / 564', face: { l: 28.13, t: 2.3, w: 43.53, mask: 'props/sack_face.png', ratio: '195 / 143' } }, end: 'satan' },
     // 화형대: 기둥에 묶인 제물만 따로 떼어 두어서, 불타면 제물만 재가 되고 기둥은 남아요
     stake: { name: '화형대', img: 'props/stake.png', w: 0.4, base: 0.6, bound: { img: 'props/stake_figure.png', l: 34.92, t: 9.4, w: 30.16, rot: 0, ratio: '260 / 634', face: { l: 20.77, t: 0.79, w: 58.46, mask: 'props/stake_face.png', ratio: '152 / 140' } }, end: 'burn' },
     // 사탄의 솥단지: 눈 감은 솥 → 장작을 넣으면 실눈 → 활활 끓으면 눈을 번쩍, 머리는 점점 잠겨요
@@ -1157,7 +1157,7 @@
       this.ash = h('img', { class: 'r-ash', src: url('effects/ash.svg'), alt: '' });
       this.tears = h('div', { class: 'r-tears', 'aria-hidden': 'true' });
       this.satanShadow = h('div', { class: 'r-satan', 'aria-hidden': 'true' }, h('img', { src: url('props/satan_shadow.svg'), alt: '' }), h('span', { class: 'seye l' }), h('span', { class: 'seye r' }));
-      this.sinner = h('div', { class: 'r-sinner', title: '눌러서 얼굴 사진 넣기' });
+      this.sinner = h('div', { class: 'r-sinner' });
       this.hand = h('img', { class: 'r-hand', src: url('props/satan_hand.png'), alt: '' });
       this.dark = h('div', { class: 'r-dark' });
       this.fx = h('div', { class: 'fxl' });
@@ -1280,8 +1280,15 @@
       vol.addEventListener('change', () => api.setSettings({ ritualVolume: Number(vol.value) }));
       return h('label', { class: 'r-zoom small muted' }, '소리', vol, val);
     },
+    // '눌러서 얼굴 사진 넣기' 안내는 의식 전, 사진이 없을 때만 (의식 중에는 안 떠요)
+    setTip() {
+      const on = !this.running && !this.ended && !this.photo.src;
+      this.sinner.title = on ? '눌러서 얼굴 사진 넣기' : '';
+      this.sinner.classList.toggle('pickable', !this.running && !this.ended);
+    },
     paintPhoto() {
       const p = this.photo;
+      this.setTip();
       this.face.classList.toggle('empty', !p.src);
       const rot = this.T && this.T.bound ? -this.T.bound.rot : 0;
       if (p.src) { this.faceImg.src = p.src; this.faceImg.style.transform = 'rotate(' + rot + 'deg) translate(' + p.x + 'px,' + p.y + 'px) scale(' + p.z + ')'; }
@@ -1344,7 +1351,7 @@
     },
     start() {
       this.reset();
-      this.running = true; this.mode = 'walk';
+      this.running = true; this.mode = 'walk'; this.setTip();
       this.startBtn.textContent = '멈추기';
       this.sinner.classList.remove('bow');
       this.status.textContent = '둥글게 둥글게…';
@@ -1371,12 +1378,12 @@
     },
     eyes(on) { this.dolls.forEach((d) => { d.glow.classList.toggle('on', on); if (!on) d.glow.classList.remove('big'); }); },
     finish() {
-      this.running = false; this.mode = 'walk';
+      this.running = false; this.mode = 'walk'; this.setTip();
       setTimeout(() => this.eyes(false), 900);
       this.startBtn.textContent = '의식 시작';
       this.flash.classList.remove('go'); void this.flash.offsetWidth; this.flash.classList.add('go');
       this.sinner.classList.add('bow');
-      this.ended = true;
+      this.ended = true; this.setTip();
       const end = this.T.end;
       this.status.textContent = end === 'tears' ? '의식 완료! 아이언 메이든이…' : end === 'satan' ? '의식 완료! 어둠 속에서 무언가가…' : end === 'boil' ? '의식 완료! 솥단지에 장작을 넣어요…' : '의식 완료! 화형대에 불이 붙습니다…';
       setTimeout(() => (end === 'tears' ? this.bloodTears() : end === 'satan' ? this.satanTakes() : end === 'boil' ? this.boil() : this.burn()), 700);
@@ -1433,8 +1440,12 @@
       this.dark.classList.add('on');
       this.sinner.classList.add('summon');
       const sr = this.stage.getBoundingClientRect(), br = this.boundEl.getBoundingClientRect();
-      const hx = br.left - sr.left + br.width / 2, hy = br.top - sr.top + br.height * 0.3;
-      const hw = this.stage.clientWidth * 0.34, reach = hw * 1.06; // 손톱 끝이 보따리 머리를 감싸는 높이
+      // 손가락 마디(그림 높이의 70%)가 보따리 가운데에 오게: 손톱이 보따리를 감싸요
+      const hx = br.left - sr.left + br.width / 2, hy = br.top - sr.top + br.height * 0.45;
+      const ratio = (this.hand.naturalHeight && this.hand.naturalWidth) ? this.hand.naturalHeight / this.hand.naturalWidth : 1.3;
+      const grab = ratio * 0.70;
+      // 손목 장식(그림 맨 위)이 무대 위로 잘리지 않을 크기까지만
+      const hw = Math.min(this.stage.clientWidth * 0.34, (hy - 6) / grab), reach = hw * grab;
       Object.assign(this.hand.style, { width: hw + 'px', left: (hx - hw * 0.5) + 'px', top: (-hw * 1.4) + 'px', transition: 'none' });
       this.hand.classList.add('show');
       setTimeout(() => { this.hand.style.transition = 'top 1.1s cubic-bezier(.3,.1,.3,1)'; this.hand.style.top = (hy - reach) + 'px'; }, 1500);
@@ -1494,6 +1505,7 @@
     },
     reset() {
       this.ended = false; this.burnt = false;
+      if (this.sinner) this.setTip();
       clearInterval(this.dripT); clearInterval(this.bubT); (this.boilT || []).forEach(clearTimeout); this.boilT = [];
       this.sinner.querySelectorAll('.r-bubble').forEach((b) => b.remove());
       this.sinner.classList.remove('lit', 'boiling', 'sunk');
@@ -1507,7 +1519,7 @@
     },
     unburn() { this.reset(); },
     stop() {
-      this.running = false; this.mode = 'walk'; this.music.stop(); this.eyes(false);
+      this.running = false; this.mode = 'walk'; this.music.stop(); this.eyes(false); this.setTip();
       this.startBtn.textContent = '의식 시작';
       this.status.textContent = '의식을 멈췄어요';
     }
