@@ -103,7 +103,7 @@ function applyElapsed(save, now = Date.now(), offline = false) {
   for (const k of STAT_KEYS) {
     let d = DECAY[k] * hours * rate;
     if (save.pet.sleeping) {
-      if (k === 'energy') d = 15 * hours;
+      if (k === 'energy') d = 200 * hours; // 30분이면 0 → 100
       if (k === 'food') d = -3 * hours * rate;
       if (k === 'mood') d = 0;
     }
