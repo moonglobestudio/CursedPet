@@ -80,7 +80,9 @@ function migrate(save, data, now = Date.now()) {
   out.focus = Object.assign({ log: [], totalMin: 0 }, save.focus || {});
   // 예전 이름 정리: 'collar'는 사실 검은 레이스 팬티
   if (out.items.collar) { out.items.lacepanty = out.items.collar; delete out.items.collar; }
-  for (const k of Object.keys(out.equipped)) if (out.equipped[k] === 'collar') { delete out.equipped[k]; out.equipped.bottom = 'lacepanty'; }
+  for (const k of Object.keys(out.equipped)) if (out.equipped[k] === 'collar') { delete out.equipped[k]; out.equipped.outfit = out.equipped.outfit || 'lacepanty'; }
+  // 팬티는 이제 하의가 아니라 옷(의상) 한 벌: 옷 칸이 비어 있으면 옮기고, 아니면 벗기기
+  if (out.equipped.bottom) { if (!out.equipped.outfit) out.equipped.outfit = out.equipped.bottom; delete out.equipped.bottom; }
   // 없어진 소품(볼터치) 정리
   delete out.items.blush;
   for (const k of Object.keys(out.equipped)) if (out.equipped[k] === 'blush') delete out.equipped[k];
