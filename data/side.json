@@ -1,0 +1,559 @@
+{
+ "_comment": "측면(걷기) 그림. 모든 좌표는 정면 인형(character.json) 기준. L=왼쪽을 보는 그림, R=오른쪽(없으면 L을 뒤집어 씀). part: legB 뒷다리, under 몸 위, legF 앞다리, over 앞다리 위.",
+ "pivot": {
+  "x": 174,
+  "y": 354.19
+ },
+ "backDx": 14.1,
+ "swing": 16,
+ "base": {
+  "body": {
+   "src": "side/base/body.png",
+   "x": 45.25,
+   "y": 10.0,
+   "w": 255.38
+  },
+  "legF": {
+   "src": "side/base/legF.png",
+   "x": 120.2,
+   "y": 318.48,
+   "w": 107.6
+  },
+  "legB": {
+   "src": "side/base/legB.png",
+   "x": 134.77,
+   "y": 318.95,
+   "w": 106.66
+  },
+  "hand": {
+   "src": "side/base/hand.png",
+   "x": 125.6,
+   "y": 225.44,
+   "w": 95.62
+  }
+ },
+ "faces": {
+  "faces/annoyed.png": {
+   "src": "side/faces/annoyed.png",
+   "x": 45.49,
+   "y": 131.93,
+   "w": 72.6
+  },
+  "faces/bloodtears.png": {
+   "src": "side/faces/bloodtears.png",
+   "x": 47.37,
+   "y": 162.71,
+   "w": 70.01
+  },
+  "faces/closed.png": {
+   "src": "side/faces/closed.png",
+   "x": 47.6,
+   "y": 172.34,
+   "w": 70.48
+  },
+  "faces/default.png": {
+   "src": "side/faces/default.png",
+   "x": 47.6,
+   "y": 167.17,
+   "w": 70.48
+  },
+  "faces/dirty.png": {
+   "src": "side/faces/dirty.png",
+   "x": 45.72,
+   "y": 128.41,
+   "w": 90.92
+  },
+  "faces/eat.png": {
+   "src": "side/faces/eat.png",
+   "x": 47.6,
+   "y": 167.17,
+   "w": 74.24
+  },
+  "faces/happy.png": {
+   "src": "side/faces/happy.png",
+   "x": 47.6,
+   "y": 167.17,
+   "w": 78.47
+  },
+  "faces/hungry.png": {
+   "src": "side/faces/hungry.png",
+   "x": 47.37,
+   "y": 163.65,
+   "w": 77.06
+  },
+  "faces/love.png": {
+   "src": "side/faces/love.png",
+   "x": 47.37,
+   "y": 167.17,
+   "w": 84.58
+  },
+  "faces/perfect.png": {
+   "src": "side/faces/perfect.png",
+   "x": 45.72,
+   "y": 107.5,
+   "w": 87.4
+  },
+  "faces/sensitive.png": {
+   "src": "side/faces/sensitive.png",
+   "x": 45.25,
+   "y": 130.99,
+   "w": 73.77
+  },
+  "faces/surprised.png": {
+   "src": "side/faces/surprised.png",
+   "x": 48.31,
+   "y": 165.3,
+   "w": 70.72
+  },
+  "faces/suspicious.png": {
+   "src": "side/faces/suspicious.png",
+   "x": 47.6,
+   "y": 168.11,
+   "w": 72.36
+  },
+  "faces/tired.png": {
+   "src": "side/faces/tired.png",
+   "x": 45.72,
+   "y": 129.35,
+   "w": 89.98
+  }
+ },
+ "items": {
+  "candles": {
+   "L": [
+    {
+     "src": "side/items/candles_L_under.png",
+     "x": 42.67,
+     "y": 18.69,
+     "w": 263.6,
+     "part": "under",
+     "z": 70
+    }
+   ]
+  },
+  "cape": {
+   "L": [
+    {
+     "src": "side/items/cape_L_over.png",
+     "x": 48.78,
+     "y": 207.11,
+     "w": 263.37,
+     "part": "over",
+     "z": 30
+    },
+    {
+     "src": "side/items/cape_L_legF.png",
+     "x": 134.06,
+     "y": 413.16,
+     "w": 75.89,
+     "part": "legF",
+     "z": 30
+    },
+    {
+     "src": "side/items/cape_L_legB.png",
+     "x": 148.16,
+     "y": 413.16,
+     "w": 75.89,
+     "part": "legB",
+     "z": 30
+    }
+   ]
+  },
+  "cat_body": {
+   "L": [
+    {
+     "src": "side/items/cat_body_L_under.png",
+     "x": 49.72,
+     "y": 219.8,
+     "w": 230.48,
+     "part": "under",
+     "z": 33
+    },
+    {
+     "src": "side/items/cat_body_L_legF.png",
+     "x": 115.73,
+     "y": 351.6,
+     "w": 113.95,
+     "part": "legF",
+     "z": 33
+    },
+    {
+     "src": "side/items/cat_body_L_legB.png",
+     "x": 130.54,
+     "y": 349.72,
+     "w": 112.54,
+     "part": "legB",
+     "z": 33
+    }
+   ]
+  },
+  "cat_hood": {
+   "L": [
+    {
+     "src": "side/items/cat_hood_L_under.png",
+     "x": 29.28,
+     "y": -59.07,
+     "w": 335.26,
+     "part": "under",
+     "z": 74
+    }
+   ]
+  },
+  "gold": {
+   "L": [
+    {
+     "src": "side/items/gold_L_under.png",
+     "x": 35.86,
+     "y": 165.77,
+     "w": 26.55,
+     "part": "under",
+     "z": 90
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/gold_R_under.png",
+     "x": 35.86,
+     "y": 165.77,
+     "w": 26.55,
+     "part": "under",
+     "z": 90
+    }
+   ]
+  },
+  "hammer": {
+   "L": [
+    {
+     "src": "side/items/hammer_L_under.png",
+     "x": 123.72,
+     "y": 214.4,
+     "w": 27.72,
+     "part": "under",
+     "z": 90
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/hammer_R_under.png",
+     "x": 88.48,
+     "y": 181.27,
+     "w": 65.31,
+     "part": "under",
+     "z": 90
+    }
+   ]
+  },
+  "knife": {
+   "L": [
+    {
+     "src": "side/items/knife_L_under.png",
+     "x": 62.64,
+     "y": 179.63,
+     "w": 74.71,
+     "part": "under",
+     "z": 90
+    }
+   ]
+  },
+  "knives": {
+   "L": [
+    {
+     "src": "side/items/knife_L_under.png",
+     "x": 62.64,
+     "y": 179.63,
+     "w": 74.71,
+     "part": "under",
+     "z": 90
+    }
+   ]
+  },
+  "lacepanty": {
+   "L": [
+    {
+     "src": "side/items/lacepanty_L_under.png",
+     "x": 70.16,
+     "y": 293.34,
+     "w": 250.92,
+     "part": "under",
+     "z": 25
+    },
+    {
+     "src": "side/items/lacepanty_L_legF.png",
+     "x": 134.3,
+     "y": 414.33,
+     "w": 88.34,
+     "part": "legF",
+     "z": 25
+    },
+    {
+     "src": "side/items/lacepanty_L_legB.png",
+     "x": 148.39,
+     "y": 414.33,
+     "w": 88.34,
+     "part": "legB",
+     "z": 25
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/lacepanty_R_under.png",
+     "x": 63.11,
+     "y": 282.3,
+     "w": 251.86,
+     "part": "under",
+     "z": 25
+    },
+    {
+     "src": "side/items/lacepanty_R_legF.png",
+     "x": 131.48,
+     "y": 404.23,
+     "w": 88.34,
+     "part": "legF",
+     "z": 25
+    },
+    {
+     "src": "side/items/lacepanty_R_legB.png",
+     "x": 145.57,
+     "y": 404.23,
+     "w": 88.34,
+     "part": "legB",
+     "z": 25
+    }
+   ]
+  },
+  "maiden_body": {
+   "L": [
+    {
+     "src": "side/items/maiden_body_L_over.png",
+     "x": 67.1,
+     "y": 211.58,
+     "w": 245.28,
+     "part": "over",
+     "z": 34
+    }
+   ]
+  },
+  "maiden_both": {
+   "L": [
+    {
+     "src": "side/items/maiden_both_L_over.png",
+     "x": 58.17,
+     "y": -34.87,
+     "w": 286.16,
+     "part": "over",
+     "z": 76
+    }
+   ]
+  },
+  "maiden_helmet": {
+   "L": [
+    {
+     "src": "side/items/maiden_helmet_L_under.png",
+     "x": 22.7,
+     "y": -46.39,
+     "w": 286.16,
+     "part": "under",
+     "z": 76
+    }
+   ]
+  },
+  "panty": {
+   "L": [
+    {
+     "src": "side/items/panty_L_under.png",
+     "x": 65.93,
+     "y": 276.89,
+     "w": 216.14,
+     "part": "under",
+     "z": 25
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/panty_R_under.png",
+     "x": 65.93,
+     "y": 276.89,
+     "w": 216.14,
+     "part": "under",
+     "z": 25
+    }
+   ]
+  },
+  "ribbon": {
+   "L": [
+    {
+     "src": "side/items/ribbon_L_under.png",
+     "x": 70.86,
+     "y": 238.83,
+     "w": 56.15,
+     "part": "under",
+     "z": 36
+    }
+   ]
+  },
+  "satan_horns": {
+   "L": [
+    {
+     "src": "side/items/satan_horns_L_under.png",
+     "x": 139.7,
+     "y": 23.39,
+     "w": 111.13,
+     "part": "under",
+     "z": 72
+    }
+   ]
+  },
+  "satan_outfit": {
+   "L": [
+    {
+     "src": "side/items/satan_outfit_L_under.png",
+     "x": 60.99,
+     "y": 242.12,
+     "w": 245.98,
+     "part": "under",
+     "z": 32
+    },
+    {
+     "src": "side/items/satan_outfit_L_legF.png",
+     "x": 124.43,
+     "y": 411.04,
+     "w": 54.04,
+     "part": "legF",
+     "z": 32
+    },
+    {
+     "src": "side/items/satan_outfit_L_legB.png",
+     "x": 138.52,
+     "y": 411.04,
+     "w": 54.04,
+     "part": "legB",
+     "z": 32
+    }
+   ]
+  },
+  "tiara": {
+   "L": [
+    {
+     "src": "side/items/tiara_L_under.png",
+     "x": 74.86,
+     "y": -2.92,
+     "w": 154.12,
+     "part": "under",
+     "z": 70
+    }
+   ]
+  },
+  "wig": {
+   "L": [
+    {
+     "src": "side/items/wig_L_under.png",
+     "x": 53.48,
+     "y": -64.48,
+     "w": 279.11,
+     "part": "under",
+     "z": 60
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/wig_R_under.png",
+     "x": 40.08,
+     "y": -71.05,
+     "w": 279.11,
+     "part": "under",
+     "z": 60
+    }
+   ]
+  },
+  "wreath": {
+   "L": [
+    {
+     "src": "side/items/wreath_L_under.png",
+     "x": 58.88,
+     "y": 41.01,
+     "w": 264.07,
+     "part": "under",
+     "z": 70
+    }
+   ],
+   "R": [
+    {
+     "src": "side/items/wreath_R_under.png",
+     "x": 58.88,
+     "y": 41.01,
+     "w": 264.07,
+     "part": "under",
+     "z": 70
+    }
+   ]
+  },
+  "t1": {
+   "L": [
+    {
+     "src": "side/items/t_L_under.png",
+     "x": 32.33,
+     "y": 98.57,
+     "w": 51.45,
+     "part": "under",
+     "z": 80
+    }
+   ]
+  },
+  "t2": {
+   "L": [
+    {
+     "src": "side/items/t_L_under.png",
+     "x": 32.33,
+     "y": 98.57,
+     "w": 51.45,
+     "part": "under",
+     "z": 80
+    }
+   ]
+  },
+  "t3": {
+   "L": [
+    {
+     "src": "side/items/t_L_under.png",
+     "x": 32.33,
+     "y": 98.57,
+     "w": 51.45,
+     "part": "under",
+     "z": 80
+    }
+   ]
+  },
+  "t4": {
+   "L": [
+    {
+     "src": "side/items/t_L_under.png",
+     "x": 32.33,
+     "y": 98.57,
+     "w": 51.45,
+     "part": "under",
+     "z": 80
+    }
+   ]
+  }
+ },
+ "onlySide": {
+  "hammer": true
+ },
+ "handTop": [
+  "wig",
+  "lacepanty"
+ ],
+ "rock": [
+  "maiden_body"
+ ],
+ "combos": [
+  {
+   "items": [
+    "maiden_helmet",
+    "maiden_body"
+   ],
+   "use": "maiden_both",
+   "hideBase": true
+  }
+ ]
+}

@@ -15,7 +15,7 @@
   window.addEventListener('message', async (e) => { await readyP; handleMessage(e); });
 
   // ---------- 데이터 ----------
-  const names = ['items', 'lines', 'dex', 'emotions', 'character', 'animations', 'fortune', 'events'];
+  const names = ['items', 'lines', 'dex', 'emotions', 'character', 'animations', 'fortune', 'events', 'side'];
   const data = {};
   await Promise.all(names.map(async (n) => { data[n] = await (await fetch('data/' + n + '.json')).json(); }));
   let plush = [];
@@ -158,7 +158,7 @@
   }
   const H = {
     getState: () => Object.assign(publicState(), { data, overrides: {}, plush, greeting }),
-    env: () => ({ bounds: { x: 0, y: 0, width: geo.w, height: geo.h }, workArea: { x: 0, y: 0, width: geo.w, height: geo.h }, home: null }),
+    env: () => { const r = stage.getBoundingClientRect(); return { bounds: { x: parseFloat(petFrame.style.left) || 0, y: 0, width: geo.w, height: geo.h }, workArea: { x: 0, y: 0, width: Math.max(geo.w, Math.round(r.width)), height: geo.h }, home: null }; },
     dragEnd: () => ({ edges: [], unlocked: [] }),
     action: (src, name, payload) => doAction(name, payload, src === petFrame.contentWindow),
     reportEvent: (src, id) => { if (!PET_EVENTS.includes(id)) return { ok: false }; const r = game.markEvent(save, data, id); persist(); broadcastState(); return r; },
@@ -205,7 +205,7 @@
     focusResume: () => focusResume(),
     focusStop: () => focusStop()
   };
-  const SENDS = { openPopup: (src, v) => openSheet(v), closeSelf: (src) => { if (src !== petFrame.contentWindow) closeSheet(src); } };
+  const SENDS = { moveTo: (src, x) => { if (src === petFrame.contentWindow && Number.isFinite(+x)) petFrame.style.left = Math.round(+x) + 'px'; }, openPopup: (src, v) => openSheet(v), closeSelf: (src) => { if (src !== petFrame.contentWindow) closeSheet(src); } };
   async function handleMessage(e) {
     const d = e.data;
     if (!d || !d.cp || !frames().includes(e.source)) return;

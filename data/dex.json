@@ -152,7 +152,6 @@
       "name": "못 박는 장인 세트",
       "items": [
         "hammer",
-        "bandage",
         "circle"
       ],
       "desc": "다치면서 배운다."
@@ -268,7 +267,7 @@
       "id": "special_ribbon",
       "name": "기념일의 리본",
       "icon": "items/ribbon_gold.png",
-      "desc": "특별한 날, 황금 리본을 달았다."
+      "desc": "특별한 날을 함께 보냈다."
     },
     {
       "id": "welcome_back",

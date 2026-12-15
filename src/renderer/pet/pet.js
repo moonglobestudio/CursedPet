@@ -18,7 +18,7 @@
   let visible = !boot.petHidden;
 
   const anchor = $('anchor'), flip = $('flip'), motion = $('motion'), hit = $('hit'), bubble = $('bubble'), fx = $('fx');
-  const doll = window.Doll.create(motion, { character: CH, overrides: boot.overrides, plush: boot.plush, style: S.settings.artStyle });
+  const doll = window.Doll.create(motion, { side: D.side, character: CH, overrides: boot.overrides, plush: boot.plush, style: S.settings.artStyle });
   document.body.classList.toggle('plush', S.settings.artStyle !== 'flat');
   const url = doll.url;
 
@@ -56,7 +56,6 @@
   let lastItemsKey = '';
   function equippedIds() {
     const ids = Object.values(S.equipped || {}).filter((id) => S.items[id]);
-    if (today.special && !S.equipped.head2) ids.push('ribbon_gold');
     return ids;
   }
   function refreshItems() {
@@ -230,6 +229,13 @@
   function stopWalk() {
     if (walkRaf) cancelAnimationFrame(walkRaf);
     walkRaf = null;
+    faceFront();
+  }
+  // 옆모습 → 정면으로 돌아서기
+  function faceFront() {
+    if (doll.view === 'front') return;
+    doll.setWalking(false);
+    doll.setView('front');
   }
   function schedule(ms) {
     clearTimeout(behaviorTimer);
@@ -253,7 +259,7 @@
     mode = 'idle';
     let pool = ANIM.idle.filter((a) => a.weight > 0);
     if (st.energy < 15) pool = pool.filter((a) => a.id === 'doze' || a.id === 'sit');
-    const mayMove = false; // 스스로 돌아다니지 않아요: 정면으로 제자리에서만 움직여요 (끌어서 옮기기는 그대로)
+    const mayMove = true; // 옆모습으로 걸어 다녀요: 걷다가 멈추면 정면
     if (mayMove && st.energy >= 15 && Math.random() < ANIM.walkChance) return startWalk();
     if (st.mood >= 80 && Math.random() < 0.15) pool = [ANIM.idle.find((a) => a.id === 'jump')];
     const total = pool.reduce((s, a) => s + a.weight || 1, 0);
@@ -297,15 +303,14 @@
     const dir = tx > b.x ? 1 : -1;
     const lr = dir < 0 ? 'L' : 'R';
     flip.classList.remove('left');
-    // 이동할 때는 항상 옆모습: 몸을 돌리고 → 옆으로 부드럽게 걷고 → 다시 정면 (그림을 뒤집지 않아요)
-    const sheet = setPose('turn' + lr, true);
-    if (sheet) {
-      motion.className = 'a-breathe';
-      await wait(300);
-      if (mode !== 'walk') return;
-      setPose((running ? 'run' : 'walk') + lr, true);
-    }
-    motion.className = running ? 'a-run' : 'a-stride';
+    // 이동할 때는 옆모습: 살짝 눌렸다 펴지며 돌아서고 → 두 다리로 뚜벅뚜벅 → 멈추면 정면
+    const sheet = false;
+    setMotion('a-turn');
+    doll.setView(lr);
+    doll.setWalking(true, running ? 0.24 : 0.45);
+    await wait(160);
+    if (mode !== 'walk') return faceFront();
+    motion.className = '';
     renderFace();
     const vmax = ANIM.walkSpeed * geo.dollH / 1000 * (running ? 2.2 : 1); // px/ms
     const total = Math.abs(tx - b.x);
@@ -313,6 +318,11 @@
     let x = b.x, last = startT;
     const finish = async (atEdge) => {
       walkRaf = null;
+      doll.setWalking(false);
+      setMotion('a-turn');
+      doll.setView('front');
+      await wait(160);
+      if (mode !== 'walk') return;
       if (sheet) {
         setPose('back' + lr, true);
         motion.className = 'a-breathe';

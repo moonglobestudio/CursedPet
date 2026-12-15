@@ -63,6 +63,8 @@ html, body {
 .a-walk { animation: walk .52s ease-in-out infinite; }
 .a-coffin { animation: breathe 5s ease-in-out infinite; }
 .a-stride { animation: stride .68s ease-in-out infinite; }
+.a-turn { animation: turnsq .16s ease-out both; }
+@keyframes turnsq { 0% { transform: scale(1.04, .94); } 100% { transform: scale(1, 1); } }
 .a-run { animation: stride .4s ease-in-out infinite; }
 .a-lift { animation: dangle 1.1s ease-in-out infinite; }
 .a-land { animation: land .45s ease-out both; }
@@ -112,3 +114,4 @@ body.paused * { animation-play-state: paused !important; }
 /* 봉제 인형 스타일: 옷이 몸에 살짝 그림자를 드리워요 */
 body.plush .doll-stage .layer[data-item] { filter: drop-shadow(1.5px 3px 2.5px rgba(70, 40, 70, .3)); }
 body.plush .doll-stage .layer.glow { filter: none; }
+body.no-anim .doll-side .sg { animation: none !important; }

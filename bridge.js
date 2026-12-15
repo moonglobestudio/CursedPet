@@ -95,7 +95,7 @@
     onFocus: (f) => L.focus.push(f),
     onVisibility: (f) => L.vis.push(f),
     setIgnore: () => {},
-    moveTo: () => {},
+    moveTo: (x) => send('moveTo', Number(x)),
     env: () => call('env'),
     dragEnd: () => call('dragEnd'),
     cursor: async () => ({ x: 0, y: 0 }),
